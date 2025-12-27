@@ -682,10 +682,7 @@ function showProductModal(product) {
     });
 }
 
-function addToCart(productName) {
-    showNotification('Added to Cart', `${productName} has been added to your cart!`, 'success');
-    document.querySelector('.modal-overlay')?.remove();
-}
+// addToCart function is defined in cart.js and handles actual cart operations
 
 function shareProduct(productName) {
     if (navigator.share) {
