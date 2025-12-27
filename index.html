@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="AI-powered sustainable product recommendations tailored to your lifestyle. Discover eco-friendly alternatives that match your values.">
+    <title>EcoMatch - AI-Powered Sustainable Product Recommendations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="nav-brand">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 2L8 8V14C8 20 12 25 16 28C20 25 24 20 24 14V8L16 2Z" fill="url(#logo-gradient)" />
+                        <path
+                            d="M16 10C14.9 10 14 10.9 14 12C14 13.1 14.9 14 16 14C17.1 14 18 13.1 18 12C18 10.9 17.1 10 16 10Z"
+                            fill="white" />
+                        <path d="M12 16C12 17.1 12.9 18 14 18C15.1 18 16 17.1 16 16" stroke="white" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        <path d="M16 16C16 17.1 16.9 18 18 18C19.1 18 20 17.1 20 16" stroke="white" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="logo-gradient" x1="8" y1="2" x2="24" y2="28"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#10b981" />
+                                <stop offset="1" stop-color="#059669" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="brand-name">EcoMatch</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-secondary">Sign In</button>
+                <button class="btn-primary">Get Started</button>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Floating Cart Button -->
+    <button class="floating-cart-btn" id="cartButton" onclick="showCartModal()" title="View Cart">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3 3H5L7 13H17L19 5H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="8" cy="17" r="1" fill="currentColor" />
+            <circle cx="16" cy="17" r="1" fill="currentColor" />
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 1L10 6L15 6L11 9L13 14L8 11L3 14L5 9L1 6L6 6L8 1Z" fill="currentColor" />
+                    </svg>
+                    <span>AI-Powered Sustainability</span>
+                </div>
+                <h1 class="hero-title">
+                    Discover Products That
+                    <span class="gradient-text">Match Your Values</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Our intelligent recommendation system analyzes your preferences and lifestyle to suggest
+                    sustainable, eco-friendly products that reduce your environmental impact without compromising
+                    quality.
+                </p>
+                <div class="hero-cta">
+                    <button class="btn-primary btn-large" onclick="scrollToSection('dashboard')">
+                        <span>Start Discovering</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <button class="btn-outline btn-large">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" />
+                            <path d="M8 9L10 11L12 9M10 11V6" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                        <span>Watch Demo</span>
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">50K+</div>
+                        <div class="stat-label">Eco Products</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-value">98%</div>
+                        <div class="stat-label">Match Accuracy</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-value">25K+</div>
+                        <div class="stat-label">Happy Users</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="dashboard-preview">
+                    <div class="preview-header">
+                        <div class="preview-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="preview-title">AI Recommendation Engine</div>
+                    </div>
+                    <div class="preview-content">
+                        <div class="preview-card floating" style="animation-delay: 0s;">
+                            <div class="card-icon green">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z"
+                                        fill="currentColor" />
+                                </svg>
+                            </div>
+                            <div class="card-info">
+                                <div class="card-title">Bamboo Toothbrush Set</div>
+                                <div class="card-match">96% Match</div>
+                            </div>
+                            <div class="card-badge">Recommended</div>
+                        </div>
+                        <div class="preview-card floating" style="animation-delay: 0.2s;">
+                            <div class="card-icon blue">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2C8 2 5 5 5 9C5 14 12 22 12 22C12 22 19 14 19 9C19 5 16 2 12 2Z"
+                                        fill="currentColor" />
+                                    <circle cx="12" cy="9" r="2" fill="white" />
+                                </svg>
+                            </div>
+                            <div class="card-info">
+                                <div class="card-title">Organic Cotton Tote</div>
+                                <div class="card-match">94% Match</div>
+                            </div>
+                            <div class="card-badge">Popular</div>
+                        </div>
+                        <div class="preview-card floating" style="animation-delay: 0.4s;">
+                            <div class="card-icon purple">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor" />
+                                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <div class="card-info">
+                                <div class="card-title">Solar Power Bank</div>
+                                <div class="card-match">92% Match</div>
+                            </div>
+                            <div class="card-badge">Trending</div>
+                        </div>
+                    </div>
+                    <div class="preview-glow"></div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Why Choose EcoMatch</div>
+                <h2 class="section-title">Intelligent Recommendations<br />Powered by AI</h2>
+                <p class="section-subtitle">Our advanced machine learning algorithms analyze multiple factors to provide
+                    personalized, sustainable product recommendations.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon gradient-green">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <path d="M14 2L18 10L27 11L20 17L22 26L14 22L6 26L8 17L1 11L10 10L14 2Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Smart Matching</h3>
+                    <p class="feature-description">AI analyzes your lifestyle, preferences, and values to find products
+                        that truly align with your sustainability goals.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon gradient-blue">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="2" />
+                            <path d="M14 7V14L19 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Real-Time Updates</h3>
+                    <p class="feature-description">Stay informed with live product availability, pricing updates, and
+                        new sustainable alternatives as they become available.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon gradient-purple">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <path d="M4 14L11 21L24 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Verified Products</h3>
+                    <p class="feature-description">Every recommendation is verified for authenticity, sustainability
+                        certifications, and environmental impact.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon gradient-orange">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <path d="M14 2C8 2 3 7 3 13C3 20 14 26 14 26C14 26 25 20 25 13C25 7 20 2 14 2Z"
+                                stroke="currentColor" stroke-width="2" />
+                            <circle cx="14" cy="13" r="3" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Impact Tracking</h3>
+                    <p class="feature-description">Visualize your environmental impact reduction with detailed analytics
+                        and carbon footprint calculations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon gradient-teal">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <rect x="3" y="7" width="22" height="16" rx="2" stroke="currentColor" stroke-width="2" />
+                            <path d="M3 11H25" stroke="currentColor" stroke-width="2" />
+                            <circle cx="8" cy="17" r="1.5" fill="currentColor" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Price Comparison</h3>
+                    <p class="feature-description">Compare prices across multiple retailers to find the best deals on
+                        sustainable products without compromising quality.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon gradient-pink">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2" />
+                            <circle cx="18" cy="18" r="7" stroke="currentColor" stroke-width="2" />
+                            <path d="M15 11L13 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Community Insights</h3>
+                    <p class="feature-description">Learn from a community of eco-conscious users sharing reviews, tips,
+                        and sustainable living experiences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section" id="dashboard">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Try It Now</div>
+                <h2 class="section-title">Get Your Personalized Recommendations</h2>
+                <p class="section-subtitle">Answer a few questions and let our AI find the perfect eco-friendly products
+                    for you.</p>
+            </div>
+            <div class="dashboard-container">
+                <div class="input-panel">
+                    <h3 class="panel-title">Your Preferences</h3>
+                    <form class="preference-form" id="preferenceForm">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span>Product Category</span>
+                                <span class="label-icon" title="Select the type of products you're interested in">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5" />
+                                        <path d="M8 7V11M8 5V5.5" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                </span>
+                            </label>
+                            <select class="form-select" id="category" required>
+                                <option value="">Choose a category...</option>
+                                <option value="personal-care">Personal Care & Beauty</option>
+                                <option value="home-living">Home & Living</option>
+                                <option value="fashion">Fashion & Accessories</option>
+                                <option value="food-beverage">Food & Beverage</option>
+                                <option value="electronics">Electronics & Tech</option>
+                                <option value="outdoor">Outdoor & Sports</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span>Budget Range</span>
+                            </label>
+                            <div class="range-input">
+                                <input type="range" class="form-range" id="budget" min="10" max="500" value="100"
+                                    step="10">
+                                <div class="range-value">$<span id="budgetValue">100</span></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span>Sustainability Priorities</span>
+                            </label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox-input" value="carbon-neutral" checked>
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">Carbon Neutral</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox-input" value="recyclable" checked>
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">Recyclable Packaging</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox-input" value="organic">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">Organic Materials</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox-input" value="fair-trade">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">Fair Trade</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox-input" value="vegan">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">Vegan/Cruelty-Free</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox-input" value="local">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">Locally Sourced</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span>Lifestyle Type</span>
+                            </label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="lifestyle" class="radio-input" value="minimalist" checked>
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">Minimalist</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="lifestyle" class="radio-input" value="active">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">Active & Outdoor</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="lifestyle" class="radio-input" value="family">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">Family-Oriented</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="lifestyle" class="radio-input" value="professional">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">Professional</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary btn-large btn-full">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 2L13 8L19 9L14 13L16 19L10 16L4 19L6 13L1 9L7 8L10 2Z"
+                                    fill="currentColor" />
+                            </svg>
+                            <span>Find My Products</span>
+                        </button>
+                    </form>
+                </div>
+                <div class="results-panel" id="resultsPanel">
+                    <div class="results-empty" id="emptyState">
+                        <div class="empty-icon">
+                            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                                <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"
+                                    stroke-dasharray="4 4" />
+                                <path d="M32 20L38 32L50 34L41 42L43 54L32 48L21 54L23 42L14 34L26 32L32 20Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <h4 class="empty-title">Ready to discover?</h4>
+                        <p class="empty-text">Fill in your preferences and click "Find My Products" to get personalized
+                            recommendations.</p>
+                    </div>
+                    <div class="results-content" id="resultsContent" style="display: none;">
+                        <div class="results-header">
+                            <h3 class="results-title">Your Recommendations</h3>
+                            <div class="results-badge">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M8 1L10 6L15 6L11 9L13 14L8 11L3 14L5 9L1 6L6 6L8 1Z"
+                                        fill="currentColor" />
+                                </svg>
+                                <span id="matchCount">0</span> matches found
+                            </div>
+                        </div>
+                        <div class="product-grid" id="productGrid">
+                            <!-- Products will be inserted here -->
+                        </div>
+                    </div>
+                    <div class="loading-state" id="loadingState" style="display: none;">
+                        <div class="loader"></div>
+                        <p class="loading-text">Analyzing your preferences...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section class="analytics-section" id="analytics">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Impact Dashboard</div>
+                <h2 class="section-title">Your Environmental Impact</h2>
+                <p class="section-subtitle">See how your sustainable choices are making a difference.</p>
+            </div>
+            <div class="analytics-grid">
+                <div class="analytics-card card-large">
+                    <div class="card-header">
+                        <h3 class="card-title">Carbon Footprint Reduction</h3>
+                        <div class="card-period">This Month</div>
+                    </div>
+                    <div class="impact-visual">
+                        <div class="impact-circle">
+                            <svg class="progress-ring" width="200" height="200">
+                                <circle class="progress-ring-bg" cx="100" cy="100" r="85" stroke-width="12" />
+                                <circle class="progress-ring-fill" cx="100" cy="100" r="85" stroke-width="12"
+                                    stroke-dasharray="534" stroke-dashoffset="133.5" />
+                            </svg>
+                            <div class="impact-value">
+                                <div class="value-number">75%</div>
+                                <div class="value-label">Reduction</div>
+                            </div>
+                        </div>
+                        <div class="impact-stats">
+                            <div class="impact-stat">
+                                <div class="stat-icon green">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M10 3V17M10 3L5 8M10 3L15 8" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-value">245 kg</div>
+                                    <div class="stat-label">CO₂ Saved</div>
+                                </div>
+                            </div>
+                            <div class="impact-stat">
+                                <div class="stat-icon blue">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path d="M10 2C6 2 3 5 3 9C3 14 10 18 10 18C10 18 17 14 17 9C17 5 14 2 10 2Z"
+                                            fill="currentColor" />
+                                    </svg>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-value">32 Trees</div>
+                                    <div class="stat-label">Equivalent</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Waste Reduction</h3>
+                        <div class="trend-badge positive">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M6 9V3M6 3L3 6M6 3L9 6" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                            +24%
+                        </div>
+                    </div>
+                    <div class="metric-value">156 kg</div>
+                    <div class="metric-label">Plastic avoided</div>
+                    <div class="mini-chart">
+                        <div class="chart-bar" style="height: 45%"></div>
+                        <div class="chart-bar" style="height: 60%"></div>
+                        <div class="chart-bar" style="height: 55%"></div>
+                        <div class="chart-bar" style="height: 75%"></div>
+                        <div class="chart-bar" style="height: 85%"></div>
+                        <div class="chart-bar" style="height: 90%"></div>
+                        <div class="chart-bar" style="height: 100%"></div>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Water Conservation</h3>
+                        <div class="trend-badge positive">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M6 9V3M6 3L3 6M6 3L9 6" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                            +18%
+                        </div>
+                    </div>
+                    <div class="metric-value">3,240 L</div>
+                    <div class="metric-label">Water saved</div>
+                    <div class="mini-chart">
+                        <div class="chart-bar" style="height: 50%"></div>
+                        <div class="chart-bar" style="height: 55%"></div>
+                        <div class="chart-bar" style="height: 65%"></div>
+                        <div class="chart-bar" style="height: 70%"></div>
+                        <div class="chart-bar" style="height: 80%"></div>
+                        <div class="chart-bar" style="height: 95%"></div>
+                        <div class="chart-bar" style="height: 100%"></div>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Sustainable Purchases</h3>
+                        <div class="trend-badge positive">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M6 9V3M6 3L3 6M6 3L9 6" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                            +32%
+                        </div>
+                    </div>
+                    <div class="metric-value">47</div>
+                    <div class="metric-label">Products this month</div>
+                    <div class="mini-chart">
+                        <div class="chart-bar" style="height: 40%"></div>
+                        <div class="chart-bar" style="height: 50%"></div>
+                        <div class="chart-bar" style="height: 60%"></div>
+                        <div class="chart-bar" style="height: 75%"></div>
+                        <div class="chart-bar" style="height: 85%"></div>
+                        <div class="chart-bar" style="height: 95%"></div>
+                        <div class="chart-bar" style="height: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">How It Works</div>
+                <h2 class="section-title">Simple, Smart, Sustainable</h2>
+                <p class="section-subtitle">Our AI-powered system makes finding eco-friendly products effortless.</p>
+            </div>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-number">01</div>
+                    <div class="step-icon gradient-green">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 8V24M8 16H24" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" />
+                            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Share Your Preferences</h3>
+                    <p class="step-description">Tell us about your lifestyle, values, and what you're looking for in
+                        sustainable products.</p>
+                </div>
+                <div class="process-arrow">
+                    <svg width="60" height="24" viewBox="0 0 60 24" fill="none">
+                        <path d="M0 12H58M58 12L48 2M58 12L48 22" stroke="url(#arrow-gradient)" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="arrow-gradient" x1="0" y1="12" x2="58" y2="12">
+                                <stop stop-color="#10b981" stop-opacity="0.3" />
+                                <stop offset="1" stop-color="#10b981" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">02</div>
+                    <div class="step-icon gradient-blue">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="2.5" />
+                            <path
+                                d="M16 4V8M16 24V28M28 16H24M8 16H4M24.5 24.5L21.5 21.5M10.5 10.5L7.5 7.5M24.5 7.5L21.5 10.5M10.5 21.5L7.5 24.5"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <h3 class="step-title">AI Analysis</h3>
+                    <p class="step-description">Our machine learning algorithms process your preferences against our
+                        database of verified eco-friendly products.</p>
+                </div>
+                <div class="process-arrow">
+                    <svg width="60" height="24" viewBox="0 0 60 24" fill="none">
+                        <path d="M0 12H58M58 12L48 2M58 12L48 22" stroke="url(#arrow-gradient2)" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="arrow-gradient2" x1="0" y1="12" x2="58" y2="12">
+                                <stop stop-color="#3b82f6" stop-opacity="0.3" />
+                                <stop offset="1" stop-color="#3b82f6" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">03</div>
+                    <div class="step-icon gradient-purple">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 4L20 12L29 13L22 19L24 28L16 24L8 28L10 19L3 13L12 12L16 4Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Get Recommendations</h3>
+                    <p class="step-description">Receive personalized product suggestions with detailed sustainability
+                        scores and impact metrics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-content">
+                    <h2 class="contact-title">Ready to Make a Difference?</h2>
+                    <p class="contact-subtitle">Join thousands of users making sustainable choices every day. Start your
+                        eco-friendly journey now.</p>
+                    <div class="contact-features">
+                        <div class="contact-feature">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span>Free to use, forever</span>
+                        </div>
+                        <div class="contact-feature">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span>No credit card required</span>
+                        </div>
+                        <div class="contact-feature">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span>Instant recommendations</span>
+                        </div>
+                    </div>
+                    <div class="contact-cta">
+                        <button class="btn-primary btn-large">
+                            <span>Get Started Now</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7 4L13 10L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="contact-visual">
+                    <div class="stats-card">
+                        <div class="stats-header">
+                            <div class="stats-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z"
+                                        fill="currentColor" />
+                                </svg>
+                            </div>
+                            <div class="stats-title">Community Impact</div>
+                        </div>
+                        <div class="stats-metrics">
+                            <div class="metric-item">
+                                <div class="metric-number">1.2M kg</div>
+                                <div class="metric-text">CO₂ Reduced</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-number">850K</div>
+                                <div class="metric-text">Products Recommended</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-number">25K+</div>
+                                <div class="metric-text">Active Users</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <path d="M16 2L8 8V14C8 20 12 25 16 28C20 25 24 20 24 14V8L16 2Z"
+                                    fill="url(#footer-logo-gradient)" />
+                                <defs>
+                                    <linearGradient id="footer-logo-gradient" x1="8" y1="2" x2="24" y2="28">
+                                        <stop stop-color="#10b981" />
+                                        <stop offset="1" stop-color="#059669" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <span class="brand-name">EcoMatch</span>
+                    </div>
+                    <p class="footer-description">Making sustainable living accessible through intelligent product
+                        recommendations.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Product</h4>
+                        <a href="#features" class="footer-link">Features</a>
+                        <a href="#dashboard" class="footer-link">Dashboard</a>
+                        <a href="#" class="footer-link">Pricing</a>
+                        <a href="#" class="footer-link">API</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Company</h4>
+                        <a href="#about" class="footer-link">About</a>
+                        <a href="#" class="footer-link">Blog</a>
+                        <a href="#" class="footer-link">Careers</a>
+                        <a href="#contact" class="footer-link">Contact</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Resources</h4>
+                        <a href="#" class="footer-link">Documentation</a>
+                        <a href="#" class="footer-link">Help Center</a>
+                        <a href="#" class="footer-link">Community</a>
+                        <a href="#" class="footer-link">Partners</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2024 EcoMatch. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
